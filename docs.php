@@ -37,6 +37,7 @@ page_head([
     <nav class="docs-nav" aria-label="Docs sections">
       <a href="#quick-start">Quick start</a>
       <a href="#auth">Authentication</a>
+      <a href="#whitelist">Whitelist</a>
       <a href="#endpoint">Endpoint</a>
       <a href="#types">Rate types</a>
       <a href="#response">Response</a>
@@ -57,6 +58,14 @@ page_head([
 
       <h2 id="auth">Authentication</h2>
       <p>Send your key in the <code>X-API-Key</code> header. You can also use <code>Authorization: Bearer YOUR_API_KEY</code>, or the <code>api_key</code> query parameter (not recommended, as URLs get logged).</p>
+
+      <h2 id="whitelist">Whitelist (required)</h2>
+      <p>For security, every key works only from places you allow:</p>
+      <ul>
+        <li><strong>Server calls</strong> (PHP, Node, Python, your app's backend) must come from an <strong>allowed server IP</strong>. Find your server's IP by running <code>curl <?= e(url('api/v1/myip')) ?></code> on that server.</li>
+        <li><strong>Browser calls</strong> (widget or JavaScript) must come from an <strong>allowed domain</strong>.</li>
+      </ul>
+      <p>Add both under <em>Dashboard → API keys</em>. A key with an empty whitelist returns <code>403</code>.</p>
 
       <h2 id="endpoint">Endpoint</h2>
       <div class="endpoint"><span class="method">GET</span><?= e($ep) ?></div>
@@ -106,7 +115,8 @@ page_head([
         <tbody>
           <tr><td>400</td><td><code>invalid_type</code></td><td><code>type</code> must be spot, mcx or both.</td></tr>
           <tr><td>401</td><td><code>invalid_api_key</code></td><td>Key missing, wrong or revoked.</td></tr>
-          <tr><td>403</td><td><code>domain_not_allowed</code></td><td>Browser call from a domain not in the key's allowed list.</td></tr>
+          <tr><td>403</td><td><code>ip_not_whitelisted</code> / <code>ip_not_allowed</code></td><td>Server call from an IP that is not in the key's whitelist. The response includes <code>your_ip</code>.</td></tr>
+          <tr><td>403</td><td><code>domain_not_whitelisted</code> / <code>domain_not_allowed</code></td><td>Browser call from a domain that is not in the key's whitelist.</td></tr>
           <tr><td>403</td><td><code>account_blocked</code></td><td>Account blocked – contact support.</td></tr>
           <tr><td>429</td><td><code>monthly_limit_reached</code></td><td>All hits of your plan used this month. Upgrade or wait for the 1st.</td></tr>
           <tr><td>429</td><td><code>too_many_requests</code></td><td>Per-minute limit crossed. See <code>Retry-After</code>.</td></tr>

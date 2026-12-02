@@ -44,6 +44,7 @@ CREATE TABLE IF NOT EXISTS api_keys (
   label         VARCHAR(60)  NOT NULL DEFAULT 'Default',
   api_key       CHAR(40)     NOT NULL UNIQUE,
   allowed_domains VARCHAR(500) NULL,     -- comma list, used for browser (Origin) calls
+  allowed_ips VARCHAR(500) NULL,         -- comma list, used for server calls (required)
   status        ENUM('active','revoked') NOT NULL DEFAULT 'active',
   created_at    DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   last_used     DATETIME NULL,
@@ -109,4 +110,21 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   message     TEXT NOT NULL,
   ip          VARCHAR(45) NOT NULL,
   created_at  DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Anti-scraping monitor (also created automatically by the app)
+CREATE TABLE IF NOT EXISTS ip_watch (
+  ip VARCHAR(45) NOT NULL PRIMARY KEY,
+  streak_start INT UNSIGNED NOT NULL, last_seen INT UNSIGNED NOT NULL,
+  active_minutes INT UNSIGNED NOT NULL DEFAULT 1, last_minute INT UNSIGNED NOT NULL,
+  events INT UNSIGNED NOT NULL DEFAULT 1, copies INT UNSIGNED NOT NULL DEFAULT 0,
+  prints INT UNSIGNED NOT NULL DEFAULT 0, bot TINYINT(1) NOT NULL DEFAULT 0,
+  ua VARCHAR(255) NULL, last_path VARCHAR(200) NULL,
+  INDEX (last_seen)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS ip_blocks (
+  ip VARCHAR(45) NOT NULL PRIMARY KEY,
+  reason VARCHAR(255) NOT NULL, ua VARCHAR(255) NULL,
+  auto TINYINT(1) NOT NULL DEFAULT 1, created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

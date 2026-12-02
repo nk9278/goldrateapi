@@ -3,6 +3,7 @@ declare(strict_types=1);
 require dirname(__DIR__) . '/includes/bootstrap.php';
 
 $u = require_login();
+sec_migrate();
 $plan = user_plan($u);
 $pdo = db();
 
@@ -42,8 +43,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     } elseif ($k = own_key($pdo, (int)$u['id'], (int)input('id', 10))) {
         if ($a === 'domains') {
-            $pdo->prepare('UPDATE api_keys SET allowed_domains = ? WHERE id = ?')->execute([clean_domains(input('domains')) ?: null, $k['id']]);
-            flash('success', 'Allowed domains saved.');
+            $pdo->prepare('UPDATE api_keys SET allowed_domains = ?, allowed_ips = ? WHERE id = ?')
+                ->execute([clean_domains(input('domains')) ?: null, clean_ip_list(input('ips')) ?: null, $k['id']]);
+            flash('success', 'Whitelist saved.');
         } elseif ($a === 'regenerate') {
             $pdo->prepare('UPDATE api_keys SET api_key = ? WHERE id = ?')->execute([new_api_key(), $k['id']]);
             flash('success', 'Key regenerated. The old key stopped working – update it in your website.');
@@ -82,11 +84,15 @@ dash_open($u, 'keys', 'API keys');
     </div>
     <div class="key-box mt1"><code id="key<?= (int)$k['id'] ?>"><?= e($k['api_key']) ?></code><button class="btn btn-ghost btn-sm" data-copy="#key<?= (int)$k['id'] ?>">Copy</button></div>
 
+    <?php if (!$k['allowed_domains'] && !$k['allowed_ips']): ?><div class="alert alert-error mt2">This key will not work until you add at least one server IP or one domain below.</div><?php endif; ?>
     <form method="post" class="mt2"><?= csrf_field() ?><input type="hidden" name="action" value="domains"><input type="hidden" name="id" value="<?= (int)$k['id'] ?>">
-      <label for="d<?= (int)$k['id'] ?>">Allowed domains <span class="muted" style="font-weight:400">(for browser / widget use)</span></label>
-      <div class="flex"><input id="d<?= (int)$k['id'] ?>" type="text" name="domains" value="<?= e(str_replace(',', ', ', (string)$k['allowed_domains'])) ?>" placeholder="mysite.com, shop.mysite.com" style="flex:1;min-width:220px">
-      <button class="btn btn-dark btn-sm" type="submit">Save</button></div>
-      <p class="hint"><?= $k['allowed_domains'] ? 'Browser calls work only from these domains (and their sub-domains). Server calls are not affected.' : 'Empty = browser calls from any website are allowed. Add your domain before using the widget.' ?></p>
+      <div class="field"><label for="ip<?= (int)$k['id'] ?>">Allowed server IPs <span class="muted" style="font-weight:400">(for PHP / backend / app server calls)</span></label>
+      <input id="ip<?= (int)$k['id'] ?>" type="text" name="ips" value="<?= e(str_replace(',', ', ', (string)($k['allowed_ips'] ?? ''))) ?>" placeholder="203.0.113.10, 2001:db8::1">
+      <p class="hint">Calls from your server work only from these IPs. To find your server's IP, run this on the server: <code>curl <?= e(url('api/v1/myip')) ?></code> · Up to 10 IPs.</p></div>
+      <div class="field"><label for="d<?= (int)$k['id'] ?>">Allowed domains <span class="muted" style="font-weight:400">(for the widget / browser JavaScript)</span></label>
+      <input id="d<?= (int)$k['id'] ?>" type="text" name="domains" value="<?= e(str_replace(',', ', ', (string)$k['allowed_domains'])) ?>" placeholder="mysite.com, shop.mysite.com">
+      <p class="hint">Browser calls work only from these domains and their sub-domains. Leave empty if you only call from a server – browser use is then switched off.</p></div>
+      <button class="btn btn-dark btn-sm" type="submit">Save whitelist</button>
     </form>
 
     <div class="row-actions mt1">

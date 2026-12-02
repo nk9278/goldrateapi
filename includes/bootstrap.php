@@ -25,6 +25,9 @@ require ROOT . '/includes/payments.php';
 require ROOT . '/includes/landing.php';
 require ROOT . '/includes/blog.php';
 require ROOT . '/includes/site-pages.php';
+require ROOT . '/includes/security.php';
+
+sec_enforce();
 
 function cfg(string $path, $default = null)
 {

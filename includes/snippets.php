@@ -14,11 +14,12 @@ function code_snippets(string $key, string $type = 'spot'): array
 <!-- Paste where the rates should appear (works in any HTML, WordPress, Shopify) -->
 <div data-goldrate-widget data-key="{$key}" data-type="{$wType}" data-theme="light" data-refresh="60"></div>
 <script src="{$base}/widget.js" async></script>
-<!-- Tip: lock this key to your domain in Dashboard → API keys -->
+<!-- Required: add this website's domain in Dashboard → API keys → Allowed domains -->
 HTML],
         'php' => ['PHP', <<<PHP
 <?php
 // Server-side with a 60-second file cache (recommended: visitors don't use extra hits)
+// Required: whitelist this server's IP in Dashboard → API keys (find it: curl {$base}/api/v1/myip)
 function goldrates(): ?array {
     \$cache = __DIR__ . '/goldrates-cache.json';
     if (is_file(\$cache) && time() - filemtime(\$cache) < 60) {
@@ -47,7 +48,7 @@ if (\$r) {
 }
 PHP],
         'js' => ['JavaScript', <<<JS
-// Browser or Node 18+. In a browser, lock the key to your domain first.
+// Browser: whitelist your domain. Node 18+ on a server: whitelist the server IP.
 async function getGoldRates() {
   const res = await fetch('{$ep}', {
     headers: { 'X-API-Key': '{$key}' }
@@ -84,6 +85,7 @@ if r["success"]:
 PY],
         'flutter' => ['Flutter', <<<DART
 // pubspec.yaml: http: ^1.2.0
+// Production apps: point this URL to YOUR backend, which calls GoldRateAPI from a whitelisted server IP.
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 

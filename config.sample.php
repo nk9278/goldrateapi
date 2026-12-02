@@ -73,6 +73,18 @@ return [
         'webhook_secret' => '',
     ],
 
+    // ---- Security ----
+    'security' => [
+        'require_whitelist' => true,   // API keys work only from whitelisted server IPs / domains
+        'watch_minutes'     => 45,     // block an IP that takes website rates continuously this long (30–60)
+        'gap_minutes'       => 10,     // a pause longer than this starts a new streak
+        'min_active_ratio'  => 0.6,    // share of minutes in the streak with activity
+        'bot_minutes'       => 10,     // automated browsers are blocked sooner
+        'copy_limit'        => 40,     // rate copies in one streak
+        'print_limit'       => 25,     // print-screen key presses in one streak
+        'never_block_ips'   => [],     // e.g. your office / shop IPs
+    ],
+
     // ---- Admin panel (/admin) ----
     // Generate a hash with:  php -r "echo password_hash('your-password', PASSWORD_DEFAULT);"
     'admin' => [

@@ -4,6 +4,8 @@ require __DIR__ . '/includes/bootstrap.php';
 
 start_session();
 $_SESSION['demo_ok'] = 1;
+if (empty($_SESSION['demo_token'])) $_SESSION['demo_token'] = bin2hex(random_bytes(16));
+sec_record('view');
 $spot = get_rates('spot');
 $crumbs = [['Gold price calculator', 'tools/gold-price-calculator']];
 $faqs = [
@@ -29,7 +31,7 @@ $r24 = $spot['gold']['24k'] ?? '';
   <p>Estimate the price of gold jewellery with <strong>today's live rate</strong>, making charges and GST. Every number is editable.</p>
 </div></section>
 <section style="padding-bottom:70px"><div class="wrap">
-  <div class="calc" data-calc data-rates='<?= e(json_encode(array_map(fn($r) => $r ? ['gold' => array_intersect_key($r['gold'], ['24k' => 1, '22k' => 1, '18k' => 1])] : null, ['spot' => $spot, 'mcx' => get_rates('mcx')]), JSON_LD_FLAGS)) ?>'>
+  <div class="calc" data-calc data-board-sec data-t="<?= e($_SESSION['demo_token']) ?>" data-rates='<?= e(json_encode(array_map(fn($r) => $r ? ['gold' => array_intersect_key($r['gold'], ['24k' => 1, '22k' => 1, '18k' => 1])] : null, ['spot' => $spot, 'mcx' => get_rates('mcx')]), JSON_LD_FLAGS)) ?>'>
     <form class="card" onsubmit="return false" aria-label="Gold price calculator">
       <div class="field"><label>Rate type</label>
         <div class="radio-row"><label><input type="radio" name="rt" value="spot" checked> Bullion spot</label><label><input type="radio" name="rt" value="mcx"> MCX</label></div></div>

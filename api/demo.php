@@ -43,6 +43,8 @@ $n = (int)@file_get_contents($f) + 1;
 if (random_int(1, 50) === 1) foreach (glob("$dir/*.cnt") ?: [] as $old) if (filemtime($old) < $now - 180) @unlink($old);
 if ($n > 30) demo_deny(429);
 
+sec_record('poll');
+
 /** Display text only – formatted strings, no raw numbers. */
 $fmt = static fn($v) => $v ? '₹' . inr($v) : '—';
 $out = ['success' => true];

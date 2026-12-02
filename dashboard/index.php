@@ -34,6 +34,12 @@ dash_open($u, 'home', 'Overview');
 <?php if (!$u['name'] || !$u['email']): ?>
   <div class="alert alert-info mt1">Please <a href="/dashboard/profile">complete your profile</a> so we can send you invoices and important updates.</div>
 <?php endif; ?>
+<?php
+$st = db()->prepare('SELECT COUNT(*) FROM api_keys WHERE user_id = ? AND status = "active" AND COALESCE(allowed_ips, "") = "" AND COALESCE(allowed_domains, "") = ""');
+sec_migrate(); $st->execute([$u['id']]);
+if ((int)$st->fetchColumn() > 0): ?>
+  <div class="alert alert-error mt1">Your key is not active yet. For security, every key needs a whitelist: <a href="/dashboard/keys">add your server IP or website domain</a>.</div>
+<?php endif; ?>
 <?php if ($pct >= 80): ?>
   <div class="alert alert-error mt1">You have used <?= $pct ?>% of this month's hits. <a href="/dashboard/billing">Upgrade your plan</a> to avoid interruptions.</div>
 <?php endif; ?>

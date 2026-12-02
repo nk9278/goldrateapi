@@ -44,23 +44,39 @@ if (!preg_match('/^gra_[a-f0-9]{36}$/', $key)) {
 }
 
 $pdo = db();
-$st = $pdo->prepare('SELECT k.id AS key_id, k.status AS key_status, k.allowed_domains, u.*
+sec_migrate();
+$st = $pdo->prepare('SELECT k.id AS key_id, k.status AS key_status, k.allowed_domains, k.allowed_ips, u.*
                      FROM api_keys k JOIN users u ON u.id = k.user_id WHERE k.api_key = ?');
 $st->execute([$key]);
 $row = $st->fetch();
 if (!$row || $row['key_status'] !== 'active') api_err(401, 'invalid_api_key', 'This API key is not valid or has been revoked.');
 if ($row['status'] !== 'active') api_err(403, 'account_blocked', 'This account is blocked. Please contact support.');
 
-/* ---- Domain lock (browser calls) ---- */
-if ($origin !== '' && trim((string)$row['allowed_domains']) !== '') {
+/* ---- Whitelist: browser calls need an allowed DOMAIN, server calls need an allowed IP ---- */
+$requireWl = (bool)cfg('security.require_whitelist', true);
+$callerIp = client_ip();
+if ($origin !== '') {
     $host = strtolower((string)parse_url($origin, PHP_URL_HOST));
-    $ok = false;
-    foreach (array_filter(array_map('trim', explode(',', strtolower($row['allowed_domains'])))) as $d) {
-        $d = preg_replace('~^https?://|/.*$~', '', $d);
-        $d = preg_replace('/^www\./', '', $d);
-        if ($host === $d || $host === "www.$d" || str_ends_with($host, ".$d")) { $ok = true; break; }
+    $domains = array_filter(array_map('trim', explode(',', strtolower((string)$row['allowed_domains']))));
+    if (!$domains && $requireWl) {
+        api_err(403, 'domain_not_whitelisted', "Add $host under Dashboard → API keys → Allowed domains to use this key in a browser.");
     }
-    if (!$ok) api_err(403, 'domain_not_allowed', "This key is not allowed on $host. Add the domain in your dashboard.");
+    if ($domains) {
+        $ok = false;
+        foreach ($domains as $d) {
+            $d = preg_replace('/^www\./', '', preg_replace('~^https?://|/.*$~', '', $d));
+            if ($host === $d || $host === "www.$d" || str_ends_with($host, ".$d")) { $ok = true; break; }
+        }
+        if (!$ok) api_err(403, 'domain_not_allowed', "This key is not allowed on $host. Add the domain in your dashboard.");
+    }
+} else {
+    $ips = trim((string)$row['allowed_ips']);
+    if ($ips === '' && $requireWl) {
+        api_err(403, 'ip_not_whitelisted', "Server calls need a whitelisted IP. Add $callerIp under Dashboard → API keys → Allowed server IPs.", ['your_ip' => $callerIp]);
+    }
+    if ($ips !== '' && !ip_in_list($callerIp, $ips)) {
+        api_err(403, 'ip_not_allowed', "IP $callerIp is not whitelisted for this key. Add it in your dashboard.", ['your_ip' => $callerIp]);
+    }
 }
 
 /* ---- Params ---- */

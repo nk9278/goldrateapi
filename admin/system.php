@@ -16,6 +16,11 @@ foreach (['storage/cache', 'storage/logs', 'storage/leads'] as $d) {
     $add("Folder $d writable", is_dir($p) && is_writable($p), is_dir($p) ? (is_writable($p) ? 'OK' : 'Not writable – set permission 755') : 'Folder missing – create it');
 }
 $add('Upstream URL', (string)cfg('upstream.url') !== '', (string)cfg('upstream.url'));
+$myIp = '';
+$ch = curl_init('https://api.ipify.org');
+curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 5]);
+$myIp = trim((string)curl_exec($ch)); curl_close($ch);
+$add('This server\'s outgoing IP', filter_var($myIp, FILTER_VALIDATE_IP) !== false, ($myIp ?: 'Could not detect') . ' – whitelist this IP for both keys in the master API admin panel');
 $add('Domain sent to master API', upstream_domain() !== '', upstream_domain() . ' – must match the domain registered for both keys in the master admin panel');
 
 foreach (['spot', 'mcx'] as $t) {

@@ -350,7 +350,7 @@ $pages = [
   appBar: AppBar(title: const Text(\'Today\\\'s rates\')),
   body: const GoldRatesCard(),
 )</pre></div>'],
-        ['Protect your API key in apps', '<p>Anything inside an app can be extracted. For a published app, call your own server, which calls GoldRateAPI with the key and caches the response. For internal or staff apps, calling the API directly is fine.</p>'],
+        ['Call through your backend', '<p>Keys work only from <strong>whitelisted server IPs</strong> (or whitelisted website domains for browsers). Phones change IP all the time, so a published app should call <strong>your own server</strong>, which calls GoldRateAPI from its whitelisted IP and caches the response. In the code above, replace the GoldRateAPI URL with your backend URL. This also keeps your key out of the app.</p>'],
     ],
     'snippet' => null,
     'faqs' => [

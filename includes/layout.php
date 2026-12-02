@@ -298,6 +298,7 @@ function rate_board(): void
     start_session();
     $_SESSION['demo_ok'] = 1;
     if (empty($_SESSION['demo_token'])) $_SESSION['demo_token'] = bin2hex(random_bytes(16));
+    sec_record('view');
     $sets = ['spot' => get_rates('spot'), 'mcx' => get_rates('mcx')];
     ?>
 <div class="board" data-board data-t="<?= e($_SESSION['demo_token']) ?>">

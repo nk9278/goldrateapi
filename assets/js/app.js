@@ -12,9 +12,23 @@
         $$('[data-panel]', board).forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-panel') === b.getAttribute('data-tab')); });
       });
     });
-    var busy = false;
+    var busy = false, lastAct = Date.now(), paused = false;
+    ['mousemove', 'keydown', 'touchstart', 'scroll', 'click'].forEach(function (ev) {
+      window.addEventListener(ev, function () {
+        lastAct = Date.now();
+        if (paused) { paused = false; var f = board.querySelector('[data-paused]'); if (f) f.remove(); tick(); }
+      }, { passive: true });
+    });
     function tick() {
-      if (busy || document.hidden) return; busy = true;
+      if (busy || document.hidden || paused) return;
+      // Live updates pause after 20 minutes without any activity on the page
+      if (Date.now() - lastAct > 20 * 60 * 1000) {
+        paused = true;
+        var foot = board.querySelector('.board-foot');
+        if (foot && !board.querySelector('[data-paused]')) { var sp = document.createElement('span'); sp.setAttribute('data-paused', ''); sp.textContent = 'Live updates paused – move the mouse or tap to resume'; foot.appendChild(sp); }
+        return;
+      }
+      busy = true;
       fetch('/api/demo.php', { credentials: 'same-origin', headers: { 'X-GRA-Token': board.getAttribute('data-t') || '' } })
         .then(function (r) { return r.json(); }).then(function (j) {
         if (!j.success) return;
@@ -83,4 +97,19 @@
     if (ev) send(ev, a.getAttribute('data-ev-label') || a.textContent.trim().slice(0, 40));
   });
   window.graTrack = send;
+})();
+
+/* Security signals from rate areas: copy, print-screen, automated browser */
+(function () {
+  var holder = document.querySelector('[data-board][data-t],[data-board-sec][data-t]'); if (!holder) return;
+  var token = holder.getAttribute('data-t');
+  function sig(e) {
+    try { var f = new FormData(); f.append('e', e); f.append('t', token); navigator.sendBeacon('/api/sec.php', f); } catch (x) {}
+  }
+  if (navigator.webdriver) sig('bot');
+  document.addEventListener('copy', function () {
+    var sel = String(window.getSelection ? window.getSelection() : '');
+    if (/₹\s?[\d,]{4,}/.test(sel)) sig('copy');
+  });
+  document.addEventListener('keyup', function (e) { if (e.key === 'PrintScreen') sig('print'); });
 })();
