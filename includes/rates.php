@@ -68,6 +68,23 @@ function get_rates(string $type): ?array
     return $cached ? finalize_rates($cached, $type, (time() - (int)$cached['_fetched']) > 120) : null;
 }
 
+/** Domain this site is registered with on the master API (sent as Origin / Referer). */
+function upstream_domain(): string
+{
+    $d = trim((string)cfg('upstream.domain', ''));
+    if ($d === '') $d = (string)parse_url((string)cfg('site_url'), PHP_URL_HOST);
+    return preg_replace('~^https?://|/.*$~', '', $d);
+}
+
+function upstream_headers(string $key): array
+{
+    $d = upstream_domain();
+    return [
+        'X-API-Key: ' . $key, 'Accept: application/json',
+        'Origin: https://' . $d, 'Referer: https://' . $d . '/',
+    ];
+}
+
 function fetch_upstream(string $type): ?array
 {
     $key = (string)cfg('upstream.key_' . $type);
@@ -77,8 +94,8 @@ function fetch_upstream(string $type): ?array
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT => (int)cfg('upstream.timeout', 6),
         CURLOPT_CONNECTTIMEOUT => 4,
-        CURLOPT_HTTPHEADER => ['X-API-Key: ' . $key, 'Accept: application/json'],
-        CURLOPT_USERAGENT => 'GoldRateAPI/1.0',
+        CURLOPT_HTTPHEADER => upstream_headers($key),
+        CURLOPT_USERAGENT => 'Mozilla/5.0 (compatible; GoldRateAPI/1.0; +https://goldrateapi.in)',
     ]);
     $body = curl_exec($ch);
     $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);

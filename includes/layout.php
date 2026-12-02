@@ -297,9 +297,10 @@ function rate_board(): void
 {
     start_session();
     $_SESSION['demo_ok'] = 1;
+    if (empty($_SESSION['demo_token'])) $_SESSION['demo_token'] = bin2hex(random_bytes(16));
     $sets = ['spot' => get_rates('spot'), 'mcx' => get_rates('mcx')];
     ?>
-<div class="board" data-board>
+<div class="board" data-board data-t="<?= e($_SESSION['demo_token']) ?>">
   <div class="board-top">
     <div class="board-tabs" role="tablist" aria-label="Rate type">
       <?php foreach (RATE_TYPES as $t => $info): ?>
@@ -322,7 +323,7 @@ function rate_board(): void
     foreach ($rows as [$label, $val, $unit, $path]): ?>
       <div class="rate-row">
         <span class="rate-name"><?= e($label) ?><small><?= e($unit) ?></small></span>
-        <span class="rate-val" data-path="<?= e($path) ?>"<?= $val ? ' data-v="' . e($val) . '"' : '' ?>><?= $val ? '₹' . inr($val) : '—' ?></span>
+        <span class="rate-val" data-path="<?= e($path) ?>"><?= $val ? '₹' . inr($val) : '—' ?></span>
       </div>
     <?php endforeach; ?>
   </div>

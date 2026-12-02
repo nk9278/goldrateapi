@@ -48,6 +48,7 @@ return [
         'url'       => 'https://api.2ndcode.com/metal-rate/api/latest.php',
         'key_spot'  => 'PUT_SPOT_KEY_HERE',
         'key_mcx'   => 'PUT_MCX_KEY_HERE',
+        'domain'    => 'goldrateapi.in', // domain registered for these keys in the master admin (sent as Origin/Referer)
         'cache_sec' => 5,      // master is called at most once every N seconds per rate type
         'timeout'   => 6,
     ],

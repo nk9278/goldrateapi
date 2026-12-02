@@ -15,26 +15,27 @@
     var busy = false;
     function tick() {
       if (busy || document.hidden) return; busy = true;
-      fetch('/api/demo.php', { credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
+      fetch('/api/demo.php', { credentials: 'same-origin', headers: { 'X-GRA-Token': board.getAttribute('data-t') || '' } })
+        .then(function (r) { return r.json(); }).then(function (j) {
         if (!j.success) return;
+        var num = function (s) { return parseFloat(String(s || '').replace(/[^\d.]/g, '')) || 0; };
         ['spot', 'mcx'].forEach(function (t) {
           var d = j[t]; if (!d) return;
           $$('[data-panel="' + t + '"] [data-path]', board).forEach(function (el) {
-            var v = get(d, el.getAttribute('data-path')); if (v == null) return;
-            var old = parseFloat(el.getAttribute('data-v') || '0');
-            el.textContent = inr(v);
-            if (old && v !== old) {
-              el.classList.remove('up', 'down'); el.classList.add(v > old ? 'up' : 'down');
+            var v = d[el.getAttribute('data-path')]; if (!v) return;
+            var oldN = num(el.textContent), newN = num(v);
+            el.textContent = v;
+            if (oldN && newN && oldN !== newN) {
+              el.classList.remove('up', 'down'); el.classList.add(newN > oldN ? 'up' : 'down');
               setTimeout(function () { el.classList.remove('up', 'down'); }, 2500);
             }
-            el.setAttribute('data-v', v);
           });
         });
         var up = board.querySelector('[data-updated]');
-        if (up && j.spot) up.textContent = new Date(j.spot.updated_at).toLocaleTimeString('en-IN');
+        if (up && j.spot) up.textContent = j.spot.time;
       }).catch(function () {}).then(function () { busy = false; });
     }
-    setInterval(tick, 5000);
+    setInterval(tick, 15000);
   });
 
   /* Generic tabs: <div data-tabs> <div class="tabs"><button data-t="x"> ... <div class="tab-panel" data-p="x"> */

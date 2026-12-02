@@ -16,12 +16,13 @@ foreach (['storage/cache', 'storage/logs', 'storage/leads'] as $d) {
     $add("Folder $d writable", is_dir($p) && is_writable($p), is_dir($p) ? (is_writable($p) ? 'OK' : 'Not writable – set permission 755') : 'Folder missing – create it');
 }
 $add('Upstream URL', (string)cfg('upstream.url') !== '', (string)cfg('upstream.url'));
+$add('Domain sent to master API', upstream_domain() !== '', upstream_domain() . ' – must match the domain registered for both keys in the master admin panel');
 
 foreach (['spot', 'mcx'] as $t) {
     $key = (string)cfg('upstream.key_' . $t);
     if ($key === '' || str_starts_with($key, 'PUT_')) { $add("Master key ($t)", false, "Missing – fill upstream.key_$t in config.php"); continue; }
     $ch = curl_init((string)cfg('upstream.url'));
-    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_HTTPHEADER => ['X-API-Key: ' . $key, 'Accept: application/json'], CURLOPT_USERAGENT => 'GoldRateAPI/1.0']);
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8, CURLOPT_HTTPHEADER => upstream_headers($key), CURLOPT_USERAGENT => 'Mozilla/5.0 (compatible; GoldRateAPI/1.0; +https://goldrateapi.in)']);
     $body = curl_exec($ch); $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE); $err = curl_error($ch); curl_close($ch);
     $j = json_decode((string)$body, true);
     $ok = $code === 200 && !empty($j['success']) && !empty($j['gold_24k']);
