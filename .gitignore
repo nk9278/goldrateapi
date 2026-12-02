@@ -1,0 +1,6 @@
+config.php
+storage/cache/*
+storage/logs/*
+!storage/cache/.gitkeep
+!storage/logs/.gitkeep
+.DS_Store
