@@ -139,5 +139,12 @@ function is_admin(): bool
 
 function require_admin(): void
 {
+    start_session();
+    // 30-minute idle timeout for the admin panel
+    if (is_admin() && (time() - (int)($_SESSION['admin_seen'] ?? 0)) > 1800) {
+        unset($_SESSION['is_admin']);
+        flash('info', 'Admin session expired. Please log in again.');
+    }
     if (!is_admin()) redirect('admin/login');
+    $_SESSION['admin_seen'] = time();
 }

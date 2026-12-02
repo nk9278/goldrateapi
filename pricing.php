@@ -13,19 +13,19 @@ $faqs = [
 ];
 
 page_head([
-    'title' => 'Pricing – Gold Rate API Plans from ₹0 | GoldRateAPI',
-    'description' => 'Simple hit-based pricing for the live gold and silver rate API. Free 1,000 hits/month, Basic ₹299, Pro ₹799, Business ₹1,999. Yearly plans get 2 months free.',
+    'title' => 'Gold Rate API Pricing – Free Plan & Paid Plans from ₹299',
+    'description' => 'Gold rate API pricing: free 1,000 hits a month, Basic ₹299, Pro ₹799, Business ₹1,999. Hit-based, no auto-renewal, yearly plans get 2 months free.',
+    'crumbs' => [['Pricing', 'pricing']],
     'path' => 'pricing',
     'nav' => 'pricing',
     'schema' => [
         faq_schema($faqs),
         [
-            '@context' => 'https://schema.org', '@type' => 'Product', 'name' => 'GoldRateAPI – Live Gold & Silver Rate API',
-            'description' => 'Live gold, silver and platinum rate API for India, excluding GST.',
-            'brand' => ['@type' => 'Brand', 'name' => 'GoldRateAPI'],
-            'offers' => array_map(fn($p) => [
-                '@type' => 'Offer', 'name' => $p['name'] . ' plan', 'price' => (string)$p['price_month'], 'priceCurrency' => 'INR',
-                'url' => url('pricing'), 'availability' => 'https://schema.org/InStock',
+            '@type' => 'OfferCatalog', '@id' => url('pricing') . '#plans', 'name' => 'GoldRateAPI plans',
+            'itemListElement' => array_map(fn($p) => [
+                '@type' => 'Offer', 'name' => $p['name'] . ' plan – ' . number_format((int)$p['monthly_hits']) . ' hits per month',
+                'price' => (string)$p['price_month'], 'priceCurrency' => 'INR', 'url' => url('pricing'),
+                'seller' => ['@id' => url('#org')],
             ], $plans),
         ],
     ],
@@ -33,8 +33,8 @@ page_head([
 ?>
 <section class="page-head center">
   <div class="wrap">
-    <span class="kicker">Pricing</span>
-    <h1>Simple, hit-based pricing</h1>
+    <?= crumbs_html([['Pricing', 'pricing']]) ?>
+    <h1>Gold rate API pricing</h1>
     <p style="margin:0 auto">Start with 1,000 free hits every month. Upgrade only when your website needs more.</p>
   </div>
 </section>
@@ -60,7 +60,7 @@ page_head([
           <li><?= (int)$p['per_minute'] ?> requests per minute</li>
           <li><?= (int)$p['max_keys'] ?> API key<?= $p['max_keys'] > 1 ? 's' : '' ?></li>
           <li>Spot + MCX rates</li>
-          <li>Gold, silver<?= '' ?> &amp; per-gram values</li>
+          <li>Gold, silver &amp; per-gram values</li>
           <li>Website widget &amp; code</li>
           <li><?= $p['code'] === 'free' ? 'Email support' : ($p['code'] === 'business' ? 'Priority WhatsApp support' : 'WhatsApp support') ?></li>
         </ul>
@@ -74,8 +74,16 @@ page_head([
 
 <section class="section section-alt">
   <div class="wrap narrow">
+    <?php answer_block('How much does the gold rate API cost?', 'The Free plan costs ₹0 and includes 1,000 hits every month. Paid plans are Basic ₹299 (10,000 hits), Pro ₹799 (50,000 hits) and Business ₹1,999 (2,00,000 hits) per month. Plans are prepaid with no auto-renewal, and yearly plans cost the price of 10 months.', ['Only successful calls count as hits', 'No automatic overage charges', 'Estimate usage with the API hits calculator']); ?>
     <div class="sec-head"><h2>Pricing questions</h2></div>
     <?php faq_block($faqs); ?>
+    <?php resources_block(src('owasp')); ?>
+    <?php related_block([
+        ['/tools/api-hits-calculator', 'API hits calculator', 'How many hits do you need?'],
+        ['/docs', 'API documentation', 'Limits and headers'],
+        ['/for/developers', 'For developers & agencies', 'Multiple keys for clients'],
+        ['/blog/gold-rate-api-india-guide', 'How to choose a gold rate API', '9-point checklist'],
+    ]); ?>
   </div>
 </section>
 <?php page_foot();

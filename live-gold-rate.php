@@ -14,11 +14,12 @@ $faqs = [
 ];
 
 page_head([
-    'title' => "Gold Rate Today in India ($today) – Live 24K & 22K Gold, Silver Price | GoldRateAPI",
-    'description' => "Live gold rate today in India: 24K, 22K and 18K gold per 10 grams and silver per kg. MCX exchange rate and bullion spot rate, excluding GST. Updated every few seconds.",
+    'title' => 'Gold Rate Today in India – Live 22K, 24K Gold & Silver',
+    'description' => 'Live gold rate today in India: 24K, 22K and 18K gold per 10 g and silver per kg – MCX exchange and bullion spot rates, excluding GST, updated every few seconds.',
     'path' => 'live-gold-rate',
     'nav' => 'live',
-    'schema' => [faq_schema($faqs), breadcrumb_schema([['Home', ''], ['Live gold rate', 'live-gold-rate']])],
+    'crumbs' => [['Live gold rate today', 'live-gold-rate']],
+    'schema' => [faq_schema($faqs)],
 ]);
 
 function rate_table(?array $r): void
@@ -54,7 +55,7 @@ function rate_table(?array $r): void
 <section class="page-head hero" style="padding-bottom:40px">
   <div class="wrap hero-grid">
     <div>
-      <div class="crumbs"><a href="/">Home</a> / Live gold rate</div>
+      <?= crumbs_html([['Live gold rate today', 'live-gold-rate']]) ?>
       <h1>Gold rate today in India</h1>
       <p class="lead">Live 24K, 22K and 18K gold and silver rates for <?= e($today) ?>. Compare the <strong>MCX Exchange Rate</strong> with the <strong>Bullion Spot Rate</strong>. All rates exclude GST.</p>
       <div class="hero-cta"><a class="btn btn-gold" href="/signup">Use these rates on your website →</a></div>
@@ -82,14 +83,22 @@ function rate_table(?array $r): void
 
 <section class="section">
   <div class="wrap narrow prose">
+    <?php answer_block('What is the gold rate today in India?', 'The live 22K, 24K and 18K gold rate and the silver rate are shown above for ' . e($today) . ', updated every few seconds during market hours. Rates are per 10 grams for gold and per kg for silver, and they exclude GST (3%), making charges and the jeweller\'s margin.', ['Two rate types: MCX Exchange and Bullion Spot', '22K ≈ 24K × 0.916; 18K ≈ 24K × 0.75', 'Outside market hours the last rate is shown']); ?>
     <h2>How the gold rate in India is decided</h2>
     <p>The gold price in India follows the international gold price, the rupee–dollar exchange rate and import duty. During market hours, gold futures trade on the MCX (Multi Commodity Exchange), and that price acts as the benchmark across the country. Physical bullion dealers then set their own spot rate, which can be a little above or below the MCX price depending on local demand and supply.</p>
     <h3>24K vs 22K vs 18K gold</h3>
     <p>24K gold is 99.9% pure and is mostly used for coins and bars. 22K gold (91.6% pure, also called 916) is the most common purity for jewellery in India. 18K gold (75% pure) is used for diamond and studded jewellery. The 22K and 18K rates are calculated from the 24K rate according to purity.</p>
     <h3>Why your jeweller's price is higher</h3>
-    <p>Rates on this page exclude GST (currently 3% on gold), making charges and the jeweller's margin. The final price of a jewellery item adds all of these.</p>
+    <p>Rates on this page exclude GST (3% on gold), making charges and the jeweller's margin. The final price of a jewellery item adds all of these – see <a href="/blog/jewellery-price-calculation-gst-making-charges">how jewellery price is calculated</a> or try the <a href="/tools/gold-price-calculator">gold price calculator</a>. For the difference between the two rate types, read <a href="/blog/mcx-rate-vs-bullion-spot-rate">MCX rate vs bullion spot rate</a>.
     <h2>Questions about today's gold rate</h2>
     <?php faq_block($faqs); ?>
+    <?php resources_block(src('mcx', 'ibja', 'bis', 'gst')); ?>
+    <?php related_block([
+        ['/mcx-gold-rate-api', 'MCX gold rate API', 'Exchange rate as JSON'],
+        ['/bullion-spot-rate-api', 'Bullion spot rate API', 'Physical market rate as JSON'],
+        ['/silver-rate-api', 'Silver rate API', 'Silver per kg and per gram'],
+        ['/blog/24k-vs-22k-vs-18k-gold-rate', '24K vs 22K vs 18K', 'Purity and rate formula'],
+    ]); ?>
   </div>
 </section>
 

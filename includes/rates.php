@@ -49,29 +49,29 @@ function get_rates(string $type): ?array
         return finalize_rates($cached, $type, false);
     }
 
-    $lock = fopen("$dir/rates_$type.lock", 'c');
-    if ($lock && flock($lock, LOCK_EX | LOCK_NB)) {
-        $fresh = fetch_upstream($type);
-        if ($fresh) {
-            $fresh['_fetched'] = time();
-            file_put_contents($file . '.tmp', json_encode($fresh));
-            rename($file . '.tmp', $file);
-            flock($lock, LOCK_UN); fclose($lock);
-            return finalize_rates($fresh, $type, false);
-        }
-        flock($lock, LOCK_UN); fclose($lock);
-        // upstream failed -> serve last good copy as stale
-        return $cached ? finalize_rates($cached, $type, (time() - (int)$cached['_fetched']) > 120) : null;
+    $lock = @fopen("$dir/rates_$type.lock", 'c');
+    $haveLock = $lock && flock($lock, LOCK_EX | LOCK_NB);
+    if ($lock && !$haveLock && $cached) {
+        // another request is refreshing right now -> serve current copy
+        fclose($lock);
+        return finalize_rates($cached, $type, false);
     }
-    if ($lock) fclose($lock);
-    // another request is refreshing right now -> serve current copy
-    return $cached ? finalize_rates($cached, $type, false) : null;
+    // We hold the lock, OR the cache folder is not writable / nothing cached yet -> fetch directly.
+    $fresh = fetch_upstream($type);
+    if ($fresh) {
+        $fresh['_fetched'] = time();
+        if (@file_put_contents($file . '.tmp', json_encode($fresh)) !== false) @rename($file . '.tmp', $file);
+    }
+    if ($lock) { if ($haveLock) flock($lock, LOCK_UN); fclose($lock); }
+    if ($fresh) return finalize_rates($fresh, $type, false);
+    // upstream failed -> serve last good copy as stale
+    return $cached ? finalize_rates($cached, $type, (time() - (int)$cached['_fetched']) > 120) : null;
 }
 
 function fetch_upstream(string $type): ?array
 {
-    $key = cfg('upstream.key_' . $type);
-    if (!$key) return null;
+    $key = (string)cfg('upstream.key_' . $type);
+    if ($key === '' || str_starts_with($key, 'PUT_')) { log_line('upstream.log', "$type key-missing (fill upstream.key_$type in config.php)"); return null; }
     $ch = curl_init(cfg('upstream.url'));
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true,
@@ -82,9 +82,10 @@ function fetch_upstream(string $type): ?array
     ]);
     $body = curl_exec($ch);
     $code = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $cerr = curl_error($ch);
     curl_close($ch);
     if ($body === false || $code !== 200) {
-        log_line('upstream.log', "$type http=$code");
+        log_line('upstream.log', "$type http=$code err=$cerr body=" . substr((string)$body, 0, 200));
         return null;
     }
     $d = json_decode((string)$body, true);

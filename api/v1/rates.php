@@ -37,7 +37,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'GET') api_err(405, 'method_not_al
 /* ---- API key ---- */
 $key = $_SERVER['HTTP_X_API_KEY'] ?? '';
 if ($key === '' && preg_match('/Bearer\s+(\S+)/i', $_SERVER['HTTP_AUTHORIZATION'] ?? '', $m)) $key = $m[1];
-if ($key === '') $key = (string)($_GET['api_key'] ?? '');
+if ($key === '') $key = input('api_key', 500, 'get');
 $key = trim($key);
 if (!preg_match('/^gra_[a-f0-9]{36}$/', $key)) {
     api_err(401, 'invalid_api_key', 'Missing or invalid API key. Get a free key at ' . url('signup'));
@@ -64,7 +64,7 @@ if ($origin !== '' && trim((string)$row['allowed_domains']) !== '') {
 }
 
 /* ---- Params ---- */
-$type = strtolower((string)($_GET['type'] ?? 'spot'));
+$type = strtolower(input('type', 10, 'get') ?: 'spot');
 if (!in_array($type, ['spot', 'mcx', 'both'], true)) api_err(400, 'invalid_type', 'type must be spot, mcx or both.');
 
 /* ---- Limits ---- */

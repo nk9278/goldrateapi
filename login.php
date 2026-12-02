@@ -7,9 +7,9 @@ $mode = $mode ?? 'login';
 if (current_user()) redirect('dashboard');
 
 // Where to go after login (only local paths)
-$next = (string)($_GET['next'] ?? $_POST['next'] ?? '');
-if (!preg_match('~^/[a-z0-9/_\-?=&.]*$~i', $next) || str_starts_with($next, '//')) $next = '';
-$plan = preg_replace('/[^a-z]/', '', (string)($_GET['plan'] ?? $_POST['plan'] ?? ''));
+$next = (input('next', 500, 'get') ?: input('next'));
+$next = safe_next($next);
+$plan = preg_replace('/[^a-z]/', '', (input('plan', 500, 'get') ?: input('plan')));
 if (!$next && $plan && plan($plan)) $next = '/dashboard/billing?plan=' . $plan;
 
 $error = null;
@@ -17,13 +17,13 @@ $step = isset($_SESSION['otp_mobile']) ? 'otp' : 'mobile';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
-    $action = $_POST['action'] ?? '';
+    $action = input('action', 20);
 
     if ($action === 'change') {
         unset($_SESSION['otp_mobile']);
         $step = 'mobile';
     } elseif ($action === 'send' || $action === 'resend') {
-        $mobile = $action === 'resend' ? ($_SESSION['otp_mobile'] ?? null) : normalize_mobile((string)($_POST['mobile'] ?? ''));
+        $mobile = $action === 'resend' ? ($_SESSION['otp_mobile'] ?? null) : normalize_mobile(input('mobile'));
         if (!$mobile) {
             $error = 'Please enter a valid 10-digit Indian mobile number.';
             $step = 'mobile';
@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     } elseif ($action === 'verify') {
         $mobile = $_SESSION['otp_mobile'] ?? null;
-        $otp = preg_replace('/\D/', '', (string)($_POST['otp'] ?? ''));
+        $otp = preg_replace('/\D/', '', input('otp'));
         if (!$mobile) {
             $step = 'mobile';
         } elseif (strlen($otp) !== 6) {
@@ -86,10 +86,12 @@ page_head([
     'path' => $isSignup ? 'signup' : 'login',
     'nav' => 'login',
     'noindex' => !$isSignup,
+    'crumbs' => [[$isSignup ? 'Get a free API key' : 'Log in', $isSignup ? 'signup' : 'login']],
 ]);
 ?>
-<section class="section" style="padding-top:60px">
+<section class="section" style="padding-top:30px">
   <div class="wrap">
+    <div style="max-width:460px;margin:0 auto 14px"><?= crumbs_html([[$isSignup ? 'Get a free API key' : 'Log in', $isSignup ? 'signup' : 'login']]) ?></div>
     <div class="form-card">
       <div class="center" style="margin-bottom:24px">
         <img src="/assets/img/logo.svg" width="48" height="48" alt="">
@@ -109,7 +111,7 @@ page_head([
           <input type="hidden" name="plan" value="<?= e($plan) ?>">
           <div class="field">
             <label for="mobile">Mobile number</label>
-            <div class="input-prefix"><span>+91</span><input id="mobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="98765 43210" required autofocus value="<?= e($_POST['mobile'] ?? '') ?>"></div>
+            <div class="input-prefix"><span>+91</span><input id="mobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="98765 43210" required autofocus value="<?= e(input('mobile', 15)) ?>"></div>
           </div>
           <?php if ($isSignup): ?>
             <div class="field" style="display:flex;gap:10px;align-items:flex-start;font-size:14px">

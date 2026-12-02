@@ -8,14 +8,14 @@ $pdo = db();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $id = (int)($_POST['id'] ?? 0);
-    $planCode = (string)($_POST['plan_code'] ?? 'free');
+    $planCode = (input('plan_code', 20) ?: 'free');
     if (plan($planCode)) {
-        $exp = $planCode === 'free' ? null : (($_POST['plan_expires'] ?? '') ?: date('Y-m-d', strtotime('+30 days'))) . ' 23:59:59';
-        $status = ($_POST['status'] ?? '') === 'blocked' ? 'blocked' : 'active';
+        $exp = $planCode === 'free' ? null : ((preg_match('/^\d{4}-\d{2}-\d{2}$/', input('plan_expires', 10)) ? input('plan_expires', 10) : '') ?: date('Y-m-d', strtotime('+30 days'))) . ' 23:59:59';
+        $status = input('status', 10) === 'blocked' ? 'blocked' : 'active';
         $pdo->prepare('UPDATE users SET plan_code = ?, plan_expires = ?, status = ? WHERE id = ?')->execute([$planCode, $exp, $status, $id]);
         flash('success', 'User #' . $id . ' updated.');
     }
-    redirect('admin' . (isset($_GET['q']) ? '?q=' . rawurlencode((string)$_GET['q']) : ''));
+    redirect('admin' . (isset($_GET['q']) ? '?q=' . rawurlencode(input('q', 100, 'get')) : ''));
 }
 
 $ym = date('Y-m');
@@ -26,7 +26,7 @@ $stats = [
     'Revenue this month' => '₹' . inr((int)$pdo->query("SELECT COALESCE(SUM(amount),0) FROM payments WHERE status='paid' AND paid_at >= '" . date('Y-m-01') . "'")->fetchColumn() / 100),
 ];
 
-$q = trim((string)($_GET['q'] ?? ''));
+$q = trim(input('q', 500, 'get'));
 $sql = "SELECT u.*, COALESCE(m.hits,0) AS month_hits FROM users u LEFT JOIN usage_monthly m ON m.user_id = u.id AND m.ym = ?";
 $args = [$ym];
 if ($q !== '') { $sql .= ' WHERE u.mobile LIKE ? OR u.name LIKE ? OR u.email LIKE ? OR u.company LIKE ?'; $like = "%$q%"; array_push($args, $like, $like, $like, $like); }

@@ -11,8 +11,8 @@ $u = current_user();
 if (!$u) out(['success' => false, 'message' => 'Please log in again.']);
 if (!razorpay_enabled()) out(['success' => false, 'message' => 'Online payment is not active yet.']);
 
-$plan = plan((string)($_POST['plan'] ?? ''));
-$cycle = ($_POST['cycle'] ?? 'month') === 'year' ? 'year' : 'month';
+$plan = plan(input('plan'));
+$cycle = input('cycle', 10) === 'year' ? 'year' : 'month';
 if (!$plan || $plan['code'] === 'free' || !$plan['is_active']) out(['success' => false, 'message' => 'Invalid plan.']);
 
 $amount = plan_amount($plan, $cycle) * 100; // paise

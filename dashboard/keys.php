@@ -31,18 +31,18 @@ $activeCount = (int)$st->fetchColumn();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
-    $a = $_POST['action'] ?? '';
+    $a = input('action', 20);
     if ($a === 'create') {
         if ($activeCount >= (int)$plan['max_keys']) {
             flash('error', "Your {$plan['name']} plan allows {$plan['max_keys']} active key(s). Upgrade to add more.");
         } else {
-            $label = trim(substr((string)($_POST['label'] ?? ''), 0, 60)) ?: 'Key ' . ($activeCount + 1);
+            $label = trim(substr(input('label'), 0, 60)) ?: 'Key ' . ($activeCount + 1);
             create_key_for((int)$u['id'], $label);
             flash('success', 'New API key created.');
         }
-    } elseif ($k = own_key($pdo, (int)$u['id'], $_POST['id'] ?? 0)) {
+    } elseif ($k = own_key($pdo, (int)$u['id'], (int)input('id', 10))) {
         if ($a === 'domains') {
-            $pdo->prepare('UPDATE api_keys SET allowed_domains = ? WHERE id = ?')->execute([clean_domains((string)($_POST['domains'] ?? '')) ?: null, $k['id']]);
+            $pdo->prepare('UPDATE api_keys SET allowed_domains = ? WHERE id = ?')->execute([clean_domains(input('domains')) ?: null, $k['id']]);
             flash('success', 'Allowed domains saved.');
         } elseif ($a === 'regenerate') {
             $pdo->prepare('UPDATE api_keys SET api_key = ? WHERE id = ?')->execute([new_api_key(), $k['id']]);

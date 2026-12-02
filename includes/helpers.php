@@ -50,7 +50,7 @@ function csrf_check(): void
     start_session();
     $t = $_POST['csrf'] ?? ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
     if (!is_string($t) || empty($_SESSION['csrf']) || !hash_equals($_SESSION['csrf'], $t)) {
-        http_response_code(419);
+        http_response_code(403);
         exit('Session expired. Please go back and try again.');
     }
 }
@@ -138,4 +138,19 @@ function create_key_for(int $userId, string $label = 'Default'): string
 function log_line(string $file, string $line): void
 {
     @file_put_contents(ROOT . '/storage/logs/' . $file, date('c') . ' ' . $line . "\n", FILE_APPEND | LOCK_EX);
+}
+
+/** Safe scalar input: arrays are dropped, value trimmed and length-limited. */
+function input(string $key, int $max = 500, string $src = 'post'): string
+{
+    $arr = $src === 'get' ? $_GET : $_POST;
+    $v = $arr[$key] ?? '';
+    if (!is_scalar($v)) return '';
+    return mb_substr(trim((string)$v), 0, $max);
+}
+
+/** Only allow redirects to this site's own paths. */
+function safe_next(string $next): string
+{
+    return (preg_match('~^/[a-z0-9/_\-?=&.]*$~i', $next) && !str_starts_with($next, '//') && !str_contains($next, '\\')) ? $next : '';
 }

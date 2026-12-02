@@ -12,20 +12,22 @@ if ($u) {
 $ep = url('api/v1/rates');
 
 page_head([
-    'title' => 'Gold Rate API Documentation – Endpoints, Code & Examples | GoldRateAPI',
-    'description' => 'Documentation for the live gold and silver rate API: authentication, rate types (MCX exchange and bullion spot), JSON response, errors, limits and code in PHP, JavaScript, Python, Flutter and cURL.',
+    'title' => 'Gold Rate API Documentation – Endpoint, JSON & Code',
+    'description' => 'Gold rate API documentation: authentication, MCX and spot rate types, JSON response, errors, limits and code in PHP, JavaScript, Python, Flutter and cURL.',
+    'crumbs' => [['Docs', 'docs']],
     'path' => 'docs',
     'nav' => 'docs',
     'schema' => [[
-        '@context' => 'https://schema.org', '@type' => 'TechArticle', 'headline' => 'GoldRateAPI documentation',
-        'url' => url('docs'), 'inLanguage' => 'en-IN', 'publisher' => ['@id' => url('#org')],
-    ], breadcrumb_schema([['Home', ''], ['Docs', 'docs']])],
+        '@type' => 'TechArticle', 'headline' => 'GoldRateAPI documentation', 'url' => url('docs'),
+        'inLanguage' => 'en-IN', 'publisher' => ['@id' => url('#org')], 'author' => ['@id' => url('author/nityanand#person')],
+    ]],
+    'with_person' => true,
 ]);
 ?>
 <section class="page-head">
   <div class="wrap">
-    <div class="crumbs"><a href="/">Home</a> / Docs</div>
-    <h1>API documentation</h1>
+    <?= crumbs_html([['Docs', 'docs']]) ?>
+    <h1>Gold rate API documentation</h1>
     <p>Everything you need to show live gold, silver and platinum rates. One endpoint, one header, clean JSON.</p>
   </div>
 </section>
@@ -45,7 +47,8 @@ page_head([
       <a href="#best">Best practices</a>
     </nav>
     <div class="prose" style="min-width:0">
-      <h2 id="quick-start" style="margin-top:0">Quick start</h2>
+      <?php answer_block('How do I call the gold rate API?', 'Send <code>GET /api/v1/rates?type=spot</code> (or <code>mcx</code> or <code>both</code>) with your key in the <code>X-API-Key</code> header. The JSON response holds 24K, 22K and 18K gold per 10 g and per gram, silver per kg and per gram, the update time and your remaining hits. All rates exclude GST.', ['Base URL: ' . e(url('api/v1/rates')), 'Auth: X-API-Key header', 'Errors: 400, 401, 403, 429, 503']); ?>
+      <h2 id="quick-start">Quick start</h2>
       <ol>
         <li><a href="/signup">Sign up with your mobile number</a> – your free API key is created automatically.</li>
         <li>Call the endpoint with your key in the <code>X-API-Key</code> header.</li>
@@ -144,6 +147,13 @@ page_head([
         <li>Show "excluding GST" next to the rate, and add your own GST and making charges for final prices.</li>
         <li>Keep your key secret in mobile apps by calling the API through your own backend.</li>
       </ul>
+      <p>Platform guides: <a href="/integrations/php">PHP</a>, <a href="/integrations/wordpress">WordPress</a>, <a href="/integrations/flutter">Flutter</a>, <a href="/gold-rate-widget">HTML widget</a>.</p>
+      <?php resources_block(src('owasp', 'mdn', 'php')); ?>
+      <?php related_block([
+          ['/integrations', 'Integrations', 'Platform guides'],
+          ['/pricing', 'Pricing', 'Plans and limits'],
+          ['/blog/show-live-gold-rate-on-jewellery-website', 'Live rate on a website', 'Step-by-step guide'],
+      ]); ?>
     </div>
   </div>
 </section>

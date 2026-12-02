@@ -13,6 +13,22 @@ return [
     'support_phone'=> '+91 90260 45054',
     'whatsapp'     => '919026045054',
     'company'      => '2nd Code',                 // shown in footer / legal pages
+    'company_url'  => 'https://2ndcode.com',
+    'founder_name' => 'Nityanand',
+    'founder_linkedin' => 'https://www.linkedin.com/in/nityanand-2ndcode',
+    'legal_line'   => 'T&C apply. Rates are indicative, exclude GST, making charges and jeweller margin, and are for information only – not investment advice.',
+
+    // ---- Analytics (each switches on only when filled) ----
+    'analytics' => [
+        'ga4_id'           => '',   // e.g. G-XXXXXXXXXX
+        'gsc_verification' => '',   // only the content="..." value of the Search Console meta tag
+    ],
+
+    // ---- Real public profiles (sameAs + footer). Leave empty until they exist. ----
+    'profiles' => [
+        // 'linkedin'  => 'https://www.linkedin.com/company/...',
+        // 'instagram' => 'https://www.instagram.com/...',
+    ],
     'timezone'     => 'Asia/Kolkata',
     'debug'        => false,                      // true only on local machine
 

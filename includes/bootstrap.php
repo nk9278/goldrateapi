@@ -22,6 +22,9 @@ require ROOT . '/includes/layout.php';
 require ROOT . '/includes/snippets.php';
 require ROOT . '/includes/dash.php';
 require ROOT . '/includes/payments.php';
+require ROOT . '/includes/landing.php';
+require ROOT . '/includes/blog.php';
+require ROOT . '/includes/site-pages.php';
 
 function cfg(string $path, $default = null)
 {

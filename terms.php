@@ -1,10 +1,10 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/includes/bootstrap.php';
-page_head(['title' => 'Terms of Service | GoldRateAPI', 'description' => 'Terms of service for using the GoldRateAPI live gold and silver rate API and website.', 'path' => 'terms']);
+page_head(['title' => 'Terms of Service – GoldRateAPI Gold & Silver Rate API', 'description' => 'Terms of service for the GoldRateAPI live gold and silver rate API and website: acceptable use, plans and limits, indicative rates, liability and jurisdiction.', 'path' => 'terms', 'crumbs' => [['Terms of Service', 'terms']]]);
 $co = e(cfg('company')); $site = e(cfg('site_name')); $mail = e(cfg('support_email'));
 ?>
-<section class="page-head"><div class="wrap narrow"><div class="crumbs"><a href="/">Home</a> / Terms of Service</div><h1>Terms of Service</h1><p>Last updated: 2 December 2026</p></div></section>
+<section class="page-head"><div class="wrap narrow"><?= crumbs_html([['Terms of Service', 'terms']]) ?><h1>Terms of Service</h1><p>Last updated: 2 December 2026</p></div></section>
 <section style="padding-bottom:80px"><div class="wrap narrow prose">
 <p>These terms apply to the <?= $site ?> website and API (the "Service"), operated by <?= $co ?>, Lucknow, India ("we", "us"). By creating an account or using the API, you agree to these terms.</p>
 <h2>1. The Service</h2>

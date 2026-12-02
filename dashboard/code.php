@@ -8,9 +8,9 @@ $st->execute([$u['id']]);
 $keys = $st->fetchAll();
 
 $sel = null;
-foreach ($keys as $k) if ((int)$k['id'] === (int)($_GET['key'] ?? 0)) $sel = $k;
+foreach ($keys as $k) if ((int)$k['id'] === (int)input('key', 10, 'get')) $sel = $k;
 $sel = $sel ?? ($keys[0] ?? null);
-$type = in_array($_GET['type'] ?? '', ['spot', 'mcx', 'both'], true) ? $_GET['type'] : 'spot';
+$type = in_array(input('type', 10, 'get'), ['spot', 'mcx', 'both'], true) ? input('type', 10, 'get') : 'spot';
 
 dash_open($u, 'code', 'Get code');
 ?>

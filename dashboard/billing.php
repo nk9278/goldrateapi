@@ -4,7 +4,7 @@ require dirname(__DIR__) . '/includes/bootstrap.php';
 
 $u = require_login();
 $cur = user_plan($u);
-$want = (string)($_GET['plan'] ?? '');
+$want = input('plan', 500, 'get');
 $rzp = razorpay_enabled();
 
 $st = db()->prepare('SELECT * FROM payments WHERE user_id = ? AND status = "paid" ORDER BY id DESC LIMIT 50');

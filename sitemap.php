@@ -1,11 +1,21 @@
 <?php
 declare(strict_types=1);
 require __DIR__ . '/includes/bootstrap.php';
-header('Content-Type: application/xml; charset=utf-8');
-$pages = [['', '1.0', 'daily'], ['live-gold-rate', '0.9', 'always'], ['pricing', '0.8', 'weekly'], ['docs', '0.8', 'weekly'],
-          ['signup', '0.6', 'monthly'], ['contact', '0.5', 'monthly'], ['terms', '0.3', 'yearly'], ['privacy', '0.3', 'yearly'], ['refund', '0.3', 'yearly']];
-echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n" . '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
-foreach ($pages as [$p, $pr, $f]) {
-    echo '  <url><loc>' . e(url($p)) . '</loc><lastmod>' . ($p === 'live-gold-rate' || $p === '' ? date('Y-m-d') : '2026-12-02') . '</lastmod><changefreq>' . $f . '</changefreq><priority>' . $pr . "</priority></url>\n";
-}
-echo '</urlset>';
+$groups = [];
+foreach (site_pages() as $p) $groups[$p['group']][] = $p;
+$crumbs = [['Site map', 'sitemap']];
+page_head([
+    'title' => 'Site Map – All GoldRateAPI Pages, Guides and Tools',
+    'description' => 'Every page on GoldRateAPI in one place: live gold rates, rate APIs, integrations, use cases, calculators, guides, company and legal pages.',
+    'path' => 'sitemap', 'crumbs' => $crumbs,
+]);
+?>
+<section class="page-head"><div class="wrap"><?= crumbs_html($crumbs) ?><h1>Site map</h1><p>All pages on GoldRateAPI. The XML version for search engines is at <a href="/sitemap.xml">/sitemap.xml</a>.</p></div></section>
+<section style="padding-bottom:80px"><div class="wrap grid g3" style="align-items:start">
+<?php foreach ($groups as $g => $items): ?>
+  <div class="card"><h2 style="font-size:1.2rem"><?= e($g) ?></h2><ul style="padding-left:18px;margin:0">
+  <?php foreach ($items as $p): ?><li><a href="/<?= e($p['path']) ?>"><?= e($p['label']) ?></a></li><?php endforeach; ?>
+  </ul></div>
+<?php endforeach; ?>
+</div></section>
+<?php page_foot();

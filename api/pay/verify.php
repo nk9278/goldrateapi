@@ -6,9 +6,9 @@ header('Content-Type: application/json');
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') exit(json_encode(['success' => false]));
 csrf_check();
 $u = current_user();
-$order = (string)($_POST['razorpay_order_id'] ?? '');
-$pay = (string)($_POST['razorpay_payment_id'] ?? '');
-$sig = (string)($_POST['razorpay_signature'] ?? '');
+$order = input('razorpay_order_id');
+$pay = input('razorpay_payment_id');
+$sig = input('razorpay_signature');
 
 $expected = hash_hmac('sha256', $order . '|' . $pay, (string)cfg('razorpay.key_secret'));
 if (!$u || $order === '' || !hash_equals($expected, $sig)) {

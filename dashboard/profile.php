@@ -3,16 +3,16 @@ declare(strict_types=1);
 require dirname(__DIR__) . '/includes/bootstrap.php';
 
 $u = require_login();
-$next = (string)($_GET['next'] ?? $_POST['next'] ?? '');
-if (!preg_match('~^/[a-z0-9/_\-?=&.]*$~i', $next) || str_starts_with($next, '//')) $next = '';
+$next = (input('next', 500, 'get') ?: input('next'));
+$next = safe_next($next);
 $errors = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
-    $name = trim(substr((string)($_POST['name'] ?? ''), 0, 100));
-    $email = trim(strtolower((string)($_POST['email'] ?? '')));
-    $company = trim(substr((string)($_POST['company'] ?? ''), 0, 150));
-    $website = trim(substr((string)($_POST['website'] ?? ''), 0, 200));
+    $name = trim(substr(input('name'), 0, 100));
+    $email = trim(strtolower(input('email')));
+    $company = trim(substr(input('company'), 0, 150));
+    $website = trim(substr(input('website'), 0, 200));
     if (mb_strlen($name) < 2) $errors[] = 'Please enter your name.';
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = 'Please enter a valid email address.';
     if ($website !== '' && !preg_match('~^https?://~i', $website)) $website = 'https://' . $website;

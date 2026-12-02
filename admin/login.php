@@ -10,11 +10,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (count($_SESSION['admin_fail']) >= 5) {
         $error = 'Too many attempts. Try again in 15 minutes.';
     } else {
-        $okUser = hash_equals((string)cfg('admin.username'), (string)($_POST['username'] ?? ''));
+        $okUser = hash_equals((string)cfg('admin.username'), input('username'));
         $hash = (string)cfg('admin.password_hash');
-        if ($okUser && $hash !== '' && password_verify((string)($_POST['password'] ?? ''), $hash)) {
+        if ($okUser && $hash !== '' && password_verify(input('password'), $hash)) {
             session_regenerate_id(true);
             $_SESSION['is_admin'] = 1;
+            $_SESSION['admin_seen'] = time();
             unset($_SESSION['admin_fail']);
             redirect('admin');
         }
@@ -27,6 +28,8 @@ page_head(['title' => 'Admin login', 'path' => 'admin/login', 'noindex' => true]
 ?>
 <section class="section"><div class="wrap"><div class="form-card">
   <h1 style="font-size:1.6rem">Admin login</h1>
+  <?= flashes() ?>
+  <?php if ((string)cfg('admin.password_hash') === ''): ?><div class="alert alert-info">Admin is disabled until <code>admin.password_hash</code> is set in config.php.</div><?php endif; ?>
   <?php if ($error): ?><div class="alert alert-error"><?= e($error) ?></div><?php endif; ?>
   <form method="post"><?= csrf_field() ?>
     <div class="field"><label for="u">Username</label><input id="u" name="username" type="text" required autocomplete="username"></div>

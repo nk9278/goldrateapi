@@ -4,9 +4,9 @@ require dirname(__DIR__) . '/includes/bootstrap.php';
 require __DIR__ . '/_layout.php';
 require_admin();
 $rows = db()->query('SELECT * FROM contact_messages ORDER BY id DESC LIMIT 300')->fetchAll();
-admin_open('Contact messages', 'messages');
+admin_open('Leads & messages', 'messages');
 ?>
-<h1>Contact messages</h1>
+<div class="flex between"><h1 class="mb0">Leads &amp; messages</h1><a class="btn btn-dark btn-sm" href="/admin/leads-csv">Download leads CSV</a></div>
 <div class="table-wrap"><table>
   <thead><tr><th>Date</th><th>From</th><th>Message</th></tr></thead>
   <tbody>

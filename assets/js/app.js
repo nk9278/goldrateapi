@@ -69,3 +69,17 @@
     });
   });
 })();
+
+/* GA4 events: data-ev="name" data-ev-label="where" ; tel: and wa.me links tracked automatically */
+(function () {
+  function send(name, label) { if (typeof window.gtag === 'function') window.gtag('event', name, { event_label: label || '', page_path: location.pathname }); }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a,button'); if (!a) return;
+    var ev = a.getAttribute('data-ev');
+    var href = a.getAttribute('href') || '';
+    if (!ev && href.indexOf('tel:') === 0) ev = 'call_click';
+    if (!ev && href.indexOf('wa.me') > -1) ev = 'whatsapp_click';
+    if (ev) send(ev, a.getAttribute('data-ev-label') || a.textContent.trim().slice(0, 40));
+  });
+  window.graTrack = send;
+})();

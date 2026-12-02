@@ -12,15 +12,14 @@ $faqs = [
 ];
 
 page_head([
-    'title' => 'Live Gold Rate API India – Gold & Silver Price API (Free) | GoldRateAPI',
-    'description' => 'Live gold rate API for India. Get 24K, 22K, 18K gold, silver and platinum rates as JSON – MCX exchange and bullion spot rates, excluding GST. 1,000 free hits every month.',
+    'title' => 'Gold Rate API India – Live Gold & Silver Price JSON API',
+    'description' => 'Live gold rate API for India: 24K, 22K, 18K gold and silver as JSON – MCX exchange or bullion spot rate, excluding GST. 1,000 free hits every month.',
     'path' => '',
     'schema' => [
-        ['@context' => 'https://schema.org', '@type' => 'WebSite', 'name' => 'GoldRateAPI', 'url' => url()],
         [
-            '@context' => 'https://schema.org', '@type' => 'SoftwareApplication', 'name' => 'GoldRateAPI – Live Gold & Silver Rate API',
+            '@type' => 'SoftwareApplication', '@id' => url('#app'), 'name' => 'GoldRateAPI – Live Gold & Silver Rate API', 'provider' => ['@id' => url('#org')],
             'applicationCategory' => 'DeveloperApplication', 'operatingSystem' => 'Any', 'url' => url(),
-            'description' => 'REST API for live gold, silver and platinum rates in India (MCX exchange and bullion spot), excluding GST.',
+            'description' => 'REST API for live gold and silver rates in India (MCX exchange and bullion spot), excluding GST.',
             'offers' => ['@type' => 'AggregateOffer', 'priceCurrency' => 'INR', 'lowPrice' => '0', 'highPrice' => '1999', 'offerCount' => '4'],
         ],
         faq_schema($faqs),
@@ -32,9 +31,9 @@ page_head([
     <div>
       <span class="eyebrow"><i></i>Live rates · Updated every few seconds</span>
       <h1>Live <em>Gold Rate API</em> for Indian websites &amp; apps</h1>
-      <p class="lead">Show today's 24K, 22K and 18K gold, silver and platinum rates on your jewellery website or app. Choose the <strong>MCX Exchange Rate</strong> or the <strong>Bullion Spot Rate</strong>. Clean JSON, rupee values, all excluding GST.</p>
+      <p class="lead">Show today's 24K, 22K and 18K gold and silver rates on your jewellery website or app. Choose the <strong>MCX Exchange Rate</strong> or the <strong>Bullion Spot Rate</strong>. Clean JSON, rupee values, all excluding GST.</p>
       <div class="hero-cta">
-        <a class="btn btn-gold" href="/signup">Get free API key →</a>
+        <a class="btn btn-gold" href="/signup" data-ev="cta_click" data-ev-label="home_hero">Get free API key →</a>
         <a class="btn btn-ghost" href="/docs">Read the docs</a>
       </div>
       <ul class="hero-points">
@@ -44,6 +43,12 @@ page_head([
       </ul>
     </div>
     <div><?php rate_board(); ?></div>
+  </div>
+</section>
+
+<section style="padding:0 0 64px">
+  <div class="wrap narrow">
+    <?php answer_block('What is GoldRateAPI?', 'GoldRateAPI is a REST API that returns the live gold and silver rate in India as JSON – 24K, 22K and 18K gold per 10 g and per gram, and silver per kg – as either the MCX Exchange Rate or the Bullion Spot Rate. All rates exclude GST. Sign up with mobile OTP and get 1,000 free hits every month.', ['Endpoint: <code>GET /api/v1/rates</code>', 'Rates refresh every few seconds in market hours', 'Last good rate returned when markets are closed', 'Built by 2nd Code, working since 2019', 'Serving businesses across India']); ?>
   </div>
 </section>
 
@@ -58,14 +63,14 @@ page_head([
       <div class="card type-card">
         <span class="tag">type=spot</span>
         <div class="icon">◆</div>
-        <h3>Bullion Spot Rate</h3>
+        <h3><a href="/bullion-spot-rate-api">Bullion Spot Rate</a></h3>
         <p>Follows the physical bullion market – the rate at which local bullion dealers buy and sell. Closest to the price a jewellery shop sees at the counter.</p>
         <ul><li>Best for jewellery shops and showrooms</li><li>Matches local market expectations</li><li>Gold 24K / 22K / 18K and silver</li></ul>
       </div>
       <div class="card type-card">
         <span class="tag">type=mcx</span>
         <div class="icon">▲</div>
-        <h3>MCX Exchange Rate</h3>
+        <h3><a href="/mcx-gold-rate-api">MCX Exchange Rate</a></h3>
         <p>Benchmark rate derived directly from the live price on the MCX commodity exchange. Transparent, market-wide and the same everywhere in India.</p>
         <ul><li>Best for apps, portals and fintech</li><li>Exchange-linked benchmark price</li><li>Gold 24K / 22K / 18K and silver</li></ul>
       </div>
@@ -129,6 +134,38 @@ page_head([
 <section class="section">
   <div class="wrap">
     <div class="sec-head">
+      <span class="kicker">Use cases &amp; integrations</span>
+      <h2>Works with the way you build</h2>
+      <p>From a two-line widget to a Flutter app – pick your path.</p>
+    </div>
+    <?php related_block([
+        ['/for/jewellers', 'For jewellers', 'Live rates on your website, app and billing screen'],
+        ['/for/developers', 'For developers & agencies', 'Domain-locked keys for every client'],
+        ['/gold-rate-widget', 'Gold rate widget', 'Two lines of HTML, no coding'],
+        ['/integrations/php', 'PHP', 'cURL with cache and fallback'],
+        ['/integrations/wordpress', 'WordPress', '[gold_rates] shortcode'],
+        ['/integrations/flutter', 'Flutter', 'Android & iOS widget'],
+        ['/silver-rate-api', 'Silver rate API', 'Silver per kg and per gram'],
+        ['/tools/gold-price-calculator', 'Gold price calculator', 'Weight × rate + making + GST'],
+    ], ''); ?>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">Guides</span>
+      <h2>Learn how gold rates work</h2>
+      <p>Practical guides for jewellers and developers in India.</p>
+    </div>
+    <div class="grid g3"><?php foreach (array_slice(blog_posts(), 0, 6) as $bp) echo post_card($bp); ?></div>
+    <p class="center mt2"><a class="btn btn-ghost" href="/blog">All guides</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head">
       <span class="kicker">Simple pricing</span>
       <h2>Start free. Pay only as you grow.</h2>
       <p>Pricing is based on API hits per month. No hidden charges.</p>
@@ -148,7 +185,9 @@ page_head([
 
 <section class="section section-alt">
   <div class="wrap narrow">
-    <div class="sec-head"><span class="kicker">FAQ</span><h2>Questions, answered</h2></div>
+    <div class="sec-head"><span class="kicker">Customers</span><h2>What customers say</h2></div>
+    <div class="empty-slot center">Real customer reviews will be shown here once customers share them. We never publish invented testimonials.</div>
+    <div class="sec-head mt3"><span class="kicker">FAQ</span><h2>Questions, answered</h2></div>
     <?php faq_block($faqs); ?>
   </div>
 </section>
@@ -157,7 +196,7 @@ page_head([
   <div class="wrap">
     <div class="cta-band">
       <div><h2>Show live gold rates in minutes</h2><p>1,000 free hits every month. No card required.</p></div>
-      <a class="btn btn-gold" href="/signup">Get your free API key →</a>
+      <a class="btn btn-gold" href="/signup" data-ev="cta_click" data-ev-label="home_band">Get your free API key →</a>
     </div>
   </div>
 </section>
