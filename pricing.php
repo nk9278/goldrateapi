@@ -34,7 +34,7 @@ page_head([
 <section class="page-head center">
   <div class="wrap">
     <?= crumbs_html([['Pricing', 'pricing']]) ?>
-    <h1>Gold rate API pricing</h1>
+    <h1>Gold rate <span class="hl">API pricing</span></h1>
     <p style="margin:0 auto">Start with 1,000 free hits every month. Upgrade only when your website needs more.</p>
   </div>
 </section>

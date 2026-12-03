@@ -4,7 +4,7 @@ require __DIR__ . '/includes/bootstrap.php';
 page_head(['title' => 'Refund & Cancellation Policy – GoldRateAPI Paid Plans', 'description' => 'Refund and cancellation policy for GoldRateAPI paid plans: no auto-renewal, 7-day refund window, downtime refunds and how to request a refund by email.', 'path' => 'refund', 'crumbs' => [['Refund & Cancellation Policy', 'refund']]]);
 $co = e(cfg('company')); $site = e(cfg('site_name')); $mail = e(cfg('support_email'));
 ?>
-<section class="page-head"><div class="wrap narrow"><?= crumbs_html([['Refund & Cancellation Policy', 'refund']]) ?><h1>Refund & Cancellation Policy</h1><p>Last updated: 2 December 2026</p></div></section>
+<section class="page-head"><div class="wrap narrow"><?= crumbs_html([['Refund & Cancellation Policy', 'refund']]) ?><h1>Refund & <span class="hl">Cancellation Policy</span></h1><p>Last updated: 2 December 2026</p></div></section>
 <section style="padding-bottom:80px"><div class="wrap narrow prose">
 <p>This policy applies to paid plans purchased on <?= $site ?>, operated by <?= $co ?>.</p>
 <h2>Try before you buy</h2>

@@ -89,9 +89,9 @@ page_head([
     'path' => 'contact', 'nav' => 'contact', 'crumbs' => $crumbs, 'page_type' => 'ContactPage',
 ]);
 ?>
-<section class="page-head"><div class="wrap"><?= crumbs_html($crumbs) ?><h1>Contact GoldRateAPI</h1><p>Questions about the API, a custom plan or a jewellery website with live rates? We usually reply within a few hours on working days.</p></div></section>
+<section class="page-head"><div class="wrap"><?= crumbs_html($crumbs) ?><h1>Contact <span class="hl">GoldRateAPI</span></h1><p>Questions about the API, a custom plan or a jewellery website with live rates? We usually reply within a few hours on working days.</p></div></section>
 <section style="padding-bottom:80px"><div class="wrap grid g2" style="align-items:start;gap:36px">
-  <div class="grid" style="gap:18px">
+  <div class="grid pastel" style="gap:18px">
     <div class="card"><div class="icon">☎</div><h2 style="font-size:1.15rem">WhatsApp &amp; phone</h2><p><a href="https://wa.me/<?= e(cfg('whatsapp')) ?>" target="_blank" rel="noopener"><?= e(cfg('support_phone')) ?></a><br><span class="muted">Mon–Sat, 10 AM – 7 PM IST</span></p></div>
     <div class="card"><div class="icon">✉</div><h2 style="font-size:1.15rem">Email</h2><p><a href="mailto:<?= e(cfg('support_email')) ?>"><?= e(cfg('support_email')) ?></a></p></div>
     <div class="card"><div class="icon">📄</div><h2 style="font-size:1.15rem">Self-help</h2><p>Most answers are in the <a href="/docs">API docs</a>, the <a href="/pricing">pricing FAQ</a> and our <a href="/blog">guides</a>.</p></div>

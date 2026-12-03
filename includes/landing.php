@@ -33,9 +33,9 @@ function render_landing(string $id): void
   <div class="wrap <?= !empty($p['board']) ? 'hero-grid' : 'narrow' ?>">
     <div>
       <?= crumbs_html($p['crumbs']) ?>
-      <h1><?= e($p['h1']) ?></h1>
+      <h1><?= hl($p['h1']) ?></h1>
       <p class="lead"><?= $p['lead'] ?></p>
-      <div class="hero-cta"><a class="btn btn-gold" href="/signup" data-ev="cta_click" data-ev-label="<?= e($id) ?>_hero">Get free API key →</a><a class="btn btn-ghost" href="/docs">Read the docs</a></div>
+      <div class="hero-cta"><a class="btn btn-gold" href="/signup" data-ev="cta_click" data-ev-label="<?= e($id) ?>_hero">Get free API key →</a><a class="link-arrow" href="/docs">Read the docs →</a></div>
     </div>
     <?php if (!empty($p['board'])): ?><div><?php rate_board(); ?></div><?php endif; ?>
   </div>

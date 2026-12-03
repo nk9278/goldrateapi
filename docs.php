@@ -27,7 +27,7 @@ page_head([
 <section class="page-head">
   <div class="wrap">
     <?= crumbs_html([['Docs', 'docs']]) ?>
-    <h1>Gold rate API documentation</h1>
+    <h1>Gold rate <span class="hl">API documentation</span></h1>
     <p>Everything you need to show live gold, silver and platinum rates. One endpoint, one header, clean JSON.</p>
   </div>
 </section>

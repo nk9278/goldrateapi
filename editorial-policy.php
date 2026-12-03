@@ -8,7 +8,7 @@ page_head([
     'path' => 'editorial-policy', 'crumbs' => $crumbs,
 ]);
 ?>
-<section class="page-head"><div class="wrap narrow"><?= crumbs_html($crumbs) ?><h1>Editorial policy</h1><p>How we research, write and update our guides.</p></div></section>
+<section class="page-head"><div class="wrap narrow"><?= crumbs_html($crumbs) ?><h1>Editorial <span class="hl">policy</span></h1><p>How we research, write and update our guides.</p></div></section>
 <section style="padding-bottom:80px"><div class="wrap narrow prose">
   <h2>Who writes our guides</h2>
   <p>Guides are written by <a href="/author/nityanand">Nityanand</a>, founder of GoldRateAPI and 2nd Code, based on hands-on work building jewellery websites and gold-rate systems.</p>

@@ -8,7 +8,7 @@ page_head([
     'path' => 'about', 'crumbs' => $crumbs, 'page_type' => 'AboutPage', 'with_person' => true,
 ]);
 ?>
-<section class="page-head"><div class="wrap narrow"><?= crumbs_html($crumbs) ?><h1>About GoldRateAPI</h1>
+<section class="page-head"><div class="wrap narrow"><?= crumbs_html($crumbs) ?><h1>About <span class="hl">GoldRateAPI</span></h1>
 <p>A simple, honest gold rate API for Indian jewellery websites and apps.</p></div></section>
 <section style="padding-bottom:80px"><div class="wrap narrow prose">
   <?php answer_block('What is GoldRateAPI?', 'GoldRateAPI is a REST API that gives websites and apps the live gold and silver rate in India – 24K, 22K and 18K gold per 10 g and silver per kg – as either the MCX Exchange Rate or the Bullion Spot Rate, always excluding GST. It is built and run by 2nd Code, a web development team from Lucknow.', ['Launched: December 2026 (goldrateapi.in)', 'Built by: 2nd Code, working since 2019', 'Serving: businesses across India', 'Free plan: 1,000 hits / month']); ?>

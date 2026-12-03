@@ -9,7 +9,7 @@ page_head([
     'path' => 'author/nityanand', 'crumbs' => $crumbs, 'page_type' => 'ProfilePage', 'with_person' => true,
 ]);
 ?>
-<section class="page-head"><div class="wrap narrow"><?= crumbs_html($crumbs) ?><h1>Nityanand</h1>
+<section class="page-head"><div class="wrap narrow"><?= crumbs_html($crumbs) ?><h1><span class="hl">Nityanand</span></h1>
 <p>Founder of GoldRateAPI and 2nd Code · Web developer · Lucknow, India</p></div></section>
 <section style="padding-bottom:80px"><div class="wrap narrow prose">
   <p>Nityanand founded 2nd Code in 2019 and has since built 250+ websites for Indian businesses – jewellery and e-commerce stores, property portals, booking systems and custom admin panels. Much of his recent work is in the jewellery sector: online stores with live gold-rate pricing, shop billing software and the rate engine that now powers GoldRateAPI.</p>

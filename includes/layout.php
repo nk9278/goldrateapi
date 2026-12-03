@@ -96,7 +96,7 @@ function page_head(array $m): void
 <meta name="robots" content="<?= !empty($m['noindex']) ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' ?>">
 <?php if ($gsc !== ''): ?><meta name="google-site-verification" content="<?= e($gsc) ?>">
 <?php endif; ?>
-<meta name="theme-color" content="#17130d">
+<meta name="theme-color" content="#1f1c4d">
 <meta property="og:type" content="<?= e($m['og_type'] ?? 'website') ?>">
 <meta property="og:site_name" content="<?= e($site) ?>">
 <meta property="og:title" content="<?= e($title) ?>">
@@ -114,8 +114,8 @@ function page_head(array $m): void
 <link rel="apple-touch-icon" href="/assets/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/app.css?v=<?= (int)@filemtime(ROOT . '/assets/css/app.css') ?>">
 <script type="application/ld+json"><?= json_encode($ld, JSON_LD_FLAGS) ?></script>
 <?php if ($ga !== ''): ?>
@@ -149,6 +149,15 @@ function page_head(array $m): void
 </header>
 <main id="main">
 <?php
+}
+
+/** Escapes a heading and puts a highlighter marker behind its last $n words. */
+function hl(string $text, int $n = 2): string
+{
+    $w = preg_split('/\s+/', trim($text));
+    if (count($w) <= $n) return '<span class="hl">' . e($text) . '</span>';
+    $tail = array_splice($w, -$n);
+    return e(implode(' ', $w)) . ' <span class="hl">' . e(implode(' ', $tail)) . '</span>';
 }
 
 /** Visible breadcrumb trail (schema is added by page_head from the same 'crumbs'). */
@@ -186,8 +195,10 @@ function page_foot(): void
     <div class="foot-top">
       <div>
         <a class="brand brand-light" href="/"><img src="/assets/img/logo.svg" width="30" height="30" alt=""><span>GoldRate<b>API</b></span></a>
-        <p class="muted">Live gold, silver and platinum rates for Indian jewellery websites and apps. MCX exchange and bullion spot rates, excluding GST.</p>
+        <p class="foot-tag">Today's gold rate, live on every <span>website and app.</span></p>
+        <p class="muted">Live gold and silver rates for Indian jewellery websites and apps. MCX exchange and bullion spot rates, excluding GST.</p>
         <p class="foot-contact"><a href="mailto:<?= e(cfg('support_email')) ?>"><?= e(cfg('support_email')) ?></a> · <a href="<?= e($wa) ?>" target="_blank" rel="noopener" data-ev="whatsapp_click" data-ev-label="footer">WhatsApp <?= e(cfg('support_phone')) ?></a></p>
+        <a class="btn btn-gold mt1" href="/signup" data-ev="cta_click" data-ev-label="footer">Get free API key →</a>
         <?php if ($profiles): ?><p class="foot-social"><?php foreach ($profiles as $name => $href): ?><a href="<?= e($href) ?>" target="_blank" rel="noopener" aria-label="<?= e(ucfirst((string)$name)) ?>"><?= e(ucfirst((string)$name)) ?></a><?php endforeach; ?></p><?php endif; ?>
       </div>
     </div>

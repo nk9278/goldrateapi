@@ -21,7 +21,7 @@ page_head([
 ?>
 <section class="page-head"><div class="wrap narrow">
   <?= crumbs_html($crumbs) ?>
-  <h1>API hits calculator</h1>
+  <h1>API <span class="hl">hits calculator</span></h1>
   <p>Find out how many API hits your website or app will use each month, and which plan fits.</p>
 </div></section>
 <section style="padding-bottom:70px"><div class="wrap">

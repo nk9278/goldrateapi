@@ -37,7 +37,7 @@ page_head([
 <section class="page-head" style="padding-bottom:10px">
   <div class="wrap narrow">
     <?= crumbs_html($crumbs) ?>
-    <h1><?= e($p['h1']) ?></h1>
+    <h1><?= hl($p['h1']) ?></h1>
     <div class="post-meta">
       <span>By <a href="/author/nityanand" rel="author"><?= e(cfg('founder_name', 'Nityanand')) ?></a></span>
       <span>Published <time datetime="<?= e($p['published']) ?>"><?= e(date('j M Y', strtotime($p['published']))) ?></time></span>

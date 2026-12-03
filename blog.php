@@ -19,7 +19,7 @@ page_head([
 <section class="page-head">
   <div class="wrap">
     <?= crumbs_html([['Blog', 'blog']]) ?>
-    <h1>Gold rate guides</h1>
+    <h1>Gold <span class="hl">rate guides</span></h1>
     <p>Practical guides on gold rate APIs, jewellery websites, rate types, purity and GST – written for Indian jewellers and developers.</p>
   </div>
 </section>

@@ -56,7 +56,7 @@ function rate_table(?array $r): void
   <div class="wrap hero-grid">
     <div>
       <?= crumbs_html([['Live gold rate today', 'live-gold-rate']]) ?>
-      <h1>Gold rate today in India</h1>
+      <h1>Gold rate today <span class="hl">in India</span></h1>
       <p class="lead">Live 24K, 22K and 18K gold and silver rates for <?= e($today) ?>. Compare the <strong>MCX Exchange Rate</strong> with the <strong>Bullion Spot Rate</strong>. All rates exclude GST.</p>
       <div class="hero-cta"><a class="btn btn-gold" href="/signup">Use these rates on your website →</a></div>
     </div>

@@ -4,7 +4,7 @@ require __DIR__ . '/includes/bootstrap.php';
 page_head(['title' => 'Privacy Policy – How GoldRateAPI Handles Your Data', 'description' => 'How GoldRateAPI collects, uses and protects personal data: mobile OTP login, API usage logs, payments via Razorpay, cookies, retention and your rights.', 'path' => 'privacy', 'crumbs' => [['Privacy Policy', 'privacy']]]);
 $co = e(cfg('company')); $site = e(cfg('site_name')); $mail = e(cfg('support_email'));
 ?>
-<section class="page-head"><div class="wrap narrow"><?= crumbs_html([['Privacy Policy', 'privacy']]) ?><h1>Privacy Policy</h1><p>Last updated: 2 December 2026</p></div></section>
+<section class="page-head"><div class="wrap narrow"><?= crumbs_html([['Privacy Policy', 'privacy']]) ?><h1>Privacy <span class="hl">Policy</span></h1><p>Last updated: 2 December 2026</p></div></section>
 <section style="padding-bottom:80px"><div class="wrap narrow prose">
 <p>This policy explains how <?= $co ?> ("we") handles personal data on <?= $site ?>.</p>
 <h2>What we collect</h2>

@@ -27,7 +27,7 @@ $r24 = $spot['gold']['24k'] ?? '';
 ?>
 <section class="page-head"><div class="wrap narrow">
   <?= crumbs_html($crumbs) ?>
-  <h1>Gold price calculator</h1>
+  <h1>Gold <span class="hl">price calculator</span></h1>
   <p>Estimate the price of gold jewellery with <strong>today's live rate</strong>, making charges and GST. Every number is editable.</p>
 </div></section>
 <section style="padding-bottom:70px"><div class="wrap">

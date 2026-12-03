@@ -10,7 +10,7 @@ page_head([
     'path' => 'sitemap', 'crumbs' => $crumbs,
 ]);
 ?>
-<section class="page-head"><div class="wrap"><?= crumbs_html($crumbs) ?><h1>Site map</h1><p>All pages on GoldRateAPI. The XML version for search engines is at <a href="/sitemap.xml">/sitemap.xml</a>.</p></div></section>
+<section class="page-head"><div class="wrap"><?= crumbs_html($crumbs) ?><h1>Site <span class="hl">map</span></h1><p>All pages on GoldRateAPI. The XML version for search engines is at <a href="/sitemap.xml">/sitemap.xml</a>.</p></div></section>
 <section style="padding-bottom:80px"><div class="wrap grid g3" style="align-items:start">
 <?php foreach ($groups as $g => $items): ?>
   <div class="card"><h2 style="font-size:1.2rem"><?= e($g) ?></h2><ul style="padding-left:18px;margin:0">

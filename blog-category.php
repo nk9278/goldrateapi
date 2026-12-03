@@ -25,7 +25,7 @@ page_head([
 <section class="page-head">
   <div class="wrap">
     <?= crumbs_html($crumbs) ?>
-    <h1><?= e($c['name']) ?> guides</h1>
+    <h1><?= e($c['name']) ?> <span class="hl">guides</span></h1>
     <p><?= e($c['desc']) ?></p>
   </div>
 </section>
